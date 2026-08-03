@@ -1,323 +1,456 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEXA AI - Apex Branding Hub</title>
+  <title>NEXA AI OS Pro | Global AI Business Assistant</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --primary: #6366f1;
+      --primary-light: #818cf8;
+      --accent: #22d3ee;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
+
     body {
-      background-color: #0f172a;
-      color: #f8fafc;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      height: 100vh;
       display: flex;
       flex-direction: column;
-      height: 100vh;
       overflow: hidden;
     }
+
+    /* ===== HEADER / LOGO AREA ===== */
     header {
-      background-color: #1e293b;
-      padding: 15px 20px;
-      text-align: center;
-      border-bottom: 2px solid #334155;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
     }
-    header h1 {
-      font-size: 1.25rem;
-      color: #38bdf8;
-      font-weight: 600;
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
     }
-    .clear-btn {
-      background-color: #ef4444;
-      color: white;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 500;
-    }
-    .clear-btn:hover {
-      background-color: #dc2626;
-    }
-    #chatBox {
-      flex: 1;
-      padding: 18px;
-      overflow-y: auto;
+
+    .logo-area {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-      scroll-behavior: smooth;
+      align-items: center;
+      gap: 12px;
     }
-    .message {
-      max-width: 82%;
-      padding: 13px 17px;
-      border-radius: 14px;
-      font-size: 0.95rem;
-      line-height: 1.55;
-      word-wrap: break-word;
-    }
-    .message.user {
-      background-color: #0284c7;
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #6366f1, #22d3ee);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 700;
       color: white;
-      align-self: flex-start;
-      border-bottom-right-radius: 4px;
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
     }
-    .message.nexa {
-      background-color: #1e293b;
-      color: #f1f5f9;
-      align-self: flex-end;
-      border-bottom-left-radius: 4px;
-      border: 1px solid #334155;
+
+    .logo-text h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #818cf8, #22d3ee, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
     }
-    .btn-group {
-      margin-top: 10px;
+
+    .logo-text p {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .header-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .tool-btn {
-      background-color: #334155;
-      color: #38bdf8;
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: white;
       border: none;
-      padding: 5px 10px;
-      border-radius: 5px;
       cursor: pointer;
-      font-size: 0.78rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
+    }
+    .btn-wa:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35); }
+
+    .btn-mail {
+      background: linear-gradient(135deg, #ea4335, #c5221f);
+      box-shadow: 0 4px 12px rgba(234, 67, 53, 0.25);
+    }
+    .btn-mail:hover { transform: translateY(-1px); }
+
+    .btn-clear {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: var(--muted);
+    }
+    .btn-clear:hover { background: var(--danger); color: white; border-color: var(--danger); }
+
+    /* ===== CHAT AREA ===== */
+    #chatBox {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scroll-behavior: smooth;
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      word-wrap: break-word;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .user {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.25);
+    }
+
+    .nexa {
+      background: var(--card);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-group {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      background: #1e293b;
+      color: var(--accent);
+      border: 1px solid #334155;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: 0.2s;
     }
     .tool-btn:hover {
-      background-color: #475569;
+      background: var(--primary);
       color: white;
+      border-color: var(--primary);
     }
-    .input-container {
-      background-color: #1e293b;
-      padding: 14px;
+
+    /* ===== INPUT AREA ===== */
+    .input-area {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 14px 16px;
       display: flex;
       gap: 10px;
-      border-top: 2px solid #334155;
+      align-items: center;
     }
+
     #userInput {
       flex: 1;
-      padding: 12px 16px;
-      background-color: #0f172a;
-      border: 1px solid #475569;
+      background: #070b14;
+      border: 1px solid var(--border);
       color: white;
-      border-radius: 10px;
-      outline: none;
+      padding: 14px 18px;
+      border-radius: 30px;
       font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
     }
     #userInput:focus {
-      border-color: #38bdf8;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
     }
+
     .send-btn {
-      background-color: #0ea5e9;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
       color: white;
       border: none;
-      padding: 12px 22px;
-      border-radius: 10px;
-      cursor: pointer;
+      padding: 14px 24px;
+      border-radius: 30px;
       font-weight: 600;
+      cursor: pointer;
       font-size: 0.95rem;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+      transition: 0.2s;
     }
     .send-btn:hover {
-      background-color: #0284c7;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
     }
-    .thinking {
-      opacity: 0.7;
-      font-style: italic;
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #0a0e17;
+      padding: 11px 16px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+      margin: 0 5px;
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
 
+  <!-- HEADER -->
   <header>
-    <h1>NEXA AI — Apex Branding Hub</h1>
-    <button class="clear-btn" onclick="clearChatDB()">چیٹ صاف کریں</button>
+    <div class="logo-area">
+      <div class="logo-icon">N</div>
+      <div class="logo-text">
+        <h1>NEXA AI OS Pro</h1>
+        <p>Global AI Business Assistant • Apex Branding Hub</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="https://wa.me/923264447550?text=Hello%2C%20I%20am%20interested%20in%20NEXA%20AI%20OS%20Pro" class="btn btn-wa">📱 WhatsApp</a>
+      <a href="mailto:chmujahid12619@gmail.com" class="btn btn-mail">📧 Email</a>
+      <button class="btn btn-clear" onclick="clearChat()">Clear</button>
+    </div>
   </header>
 
-  <div id="chatBox">
-    <!-- Messages will load here -->
+  <!-- CHAT -->
+  <div id="chatBox"></div>
+
+  <!-- INPUT -->
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="Ask anything in any language..." onkeydown="if(event.key==='Enter') sendMessage()">
+    <button class="send-btn" onclick="sendMessage()">Send</button>
   </div>
 
-  <div class="input-container">
-    <input type="text" id="userInput" placeholder="یہاں اپنا پیغام لکھیں..." onkeydown="handleKeyDown(event)">
-    <button class="send-btn" onclick="sendCommand()">ارسال</button>
+  <!-- FOOTER -->
+  <div class="footer">
+    Contact: 
+    <a href="https://wa.me/923264447550">+92 326-9447550</a> • 
+    <a href="mailto:chmujahid12619@gmail.com">chmujahid12619@gmail.com</a><br>
+    Owned by <b>Ch Mujahid Hussain</b> • Apex Branding Hub
   </div>
 
   <script>
-    const DB_NAME = "nexa_chat_history_db";
+    const DB_NAME = "nexa_ai_os_pro_final";
 
-    // Save message to localStorage
-    function saveMessageToDB(sender, text) {
+    function saveMessage(sender, text) {
       let history = JSON.parse(localStorage.getItem(DB_NAME)) || [];
-      history.push({ sender: sender, text: text });
+      history.push({ sender, text, time: Date.now() });
       localStorage.setItem(DB_NAME, JSON.stringify(history));
     }
 
-    // Load previous chat history
-    function loadChatHistory() {
-      const chatBox = document.getElementById('chatBox');
+    function loadHistory() {
+      const box = document.getElementById('chatBox');
       let history = JSON.parse(localStorage.getItem(DB_NAME)) || [];
-      
-      chatBox.innerHTML = ""; 
-      
+      box.innerHTML = "";
+
       if (history.length === 0) {
-        chatBox.innerHTML = `
+        box.innerHTML = `
           <div class="message nexa">
-            السلام علیکم چوہدری مجاہد حسین صاحب!<br><br>
-            میں NEXA AI ہوں — Apex Branding Hub کا پروفیشنل اسسٹنٹ۔<br>
-            آپ لوگو، برانڈنگ، سوشل میڈیا پوسٹ، بزنس کارڈ یا کوئی بھی ڈیزائن متعلقہ کام پوچھ سکتے ہیں۔
+            <b>Welcome to NEXA AI OS Pro ⚡</b><br><br>
+            I am your multilingual Global AI Business & Life Assistant.<br>
+            Created by <b>Apex Branding Hub</b> • Owner: <b>Ch Mujahid Hussain</b><br><br>
+            
+            <b>What I can do for you:</b><br>
+            • Business Branding, Logo Concepts & Identity<br>
+            • Social Media Content & Marketing Strategy<br>
+            • Professional Writing, Emails & Copywriting<br>
+            • Translation & Conversation in 50+ languages<br>
+            • Business Ideas, Planning & Problem Solving<br>
+            • Resume, Career & Job Application Help<br>
+            • Productivity, Routines & Daily Planning<br>
+            • General questions in any major language<br><br>
+            
+            Just type your question in English, Urdu, Arabic, Spanish, French or any language you prefer.<br><br>
+            
+            <b>Direct Contact for Packages & Custom Work:</b><br>
+            📱 WhatsApp: <b>+92 326-9447550</b><br>
+            📧 Email: <b>chmujahid12619@gmail.com</b>
           </div>`;
         return;
       }
 
       history.forEach(msg => {
-        const msgDiv = document.createElement('div');
-        msgDiv.className = `message ${msg.sender}`;
-        
+        const div = document.createElement('div');
+        div.className = `message ${msg.sender}`;
         if (msg.sender === 'nexa') {
-          msgDiv.innerHTML = msg.text + `
+          div.innerHTML = msg.text + `
             <div class="btn-group">
-              <button class="tool-btn" onclick="copyText(this)">📋 کاپی کریں</button>
-              <button class="tool-btn" onclick="speakText(this)">🔊 آواز میں سنیں</button>
-            </div>
-          `;
+              <button class="tool-btn" onclick="copyText(this)">📋 Copy</button>
+              <button class="tool-btn" onclick="speakText(this)">🔊 Speak</button>
+            </div>`;
         } else {
-          msgDiv.innerText = msg.text;
+          div.innerText = msg.text;
         }
-        chatBox.appendChild(msgDiv);
+        box.appendChild(div);
       });
-      chatBox.scrollTop = chatBox.scrollHeight;
+      box.scrollTop = box.scrollHeight;
     }
 
-    // Main send function
-    async function sendCommand(customText = null) {
+    async function sendMessage() {
       const input = document.getElementById('userInput');
-      const chatBox = document.getElementById('chatBox');
-      const prompt = customText || input.value.trim();
-
+      const box = document.getElementById('chatBox');
+      const prompt = input.value.trim();
       if (!prompt) return;
 
       // User message
       const userDiv = document.createElement('div');
       userDiv.className = 'message user';
       userDiv.innerText = prompt;
-      chatBox.appendChild(userDiv);
-      saveMessageToDB('user', prompt);
-
-      if (!customText) input.value = '';
-      chatBox.scrollTop = chatBox.scrollHeight;
+      box.appendChild(userDiv);
+      saveMessage('user', prompt);
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
 
       // Thinking message
-      const nexaDiv = document.createElement('div');
-      nexaDiv.className = 'message nexa thinking';
-      nexaDiv.innerText = "⏳ NEXA AI سوچ رہا ہے...";
-      chatBox.appendChild(nexaDiv);
-      chatBox.scrollTop = chatBox.scrollHeight;
+      const aiDiv = document.createElement('div');
+      aiDiv.className = 'message nexa';
+      aiDiv.innerText = "⏳ Thinking...";
+      box.appendChild(aiDiv);
+      box.scrollTop = box.scrollHeight;
 
       try {
-        // بہتر System Prompt
-        const fullPrompt = `تم NEXA AI ہو۔ تم Apex Branding Hub کے آفیشل برانڈنگ اور گرافک ڈیزائن اسسٹنٹ ہو۔ تمہارا مالک اور چیف ڈیزائنر Ch Mujahid Hussain ہیں۔
+        const systemPrompt = `You are NEXA AI OS Pro — a premium multilingual Global AI Business & Life Assistant created by Apex Branding Hub. Your owner is Ch Mujahid Hussain.
 
-تمیشہ اردو میں مہذب، پروفیشنل اور مددگار انداز میں جواب دو۔
-تم لوگو ڈیزائن، برانڈ آئیڈینٹیٹی، سوشل میڈیا پوسٹس، بزنس کارڈز، پیکجنگ، کلر پیلٹ اور مارکیٹنگ مواد بنانے میں مدد کرتے ہو۔
+Core capabilities:
+- Business branding, logo concepts, social media content, marketing
+- Professional writing, emails, copywriting, captions
+- High-quality translation and natural conversation in major world languages (English, Arabic, Urdu, Spanish, French, German, Turkish, Indonesian, Hindi, Portuguese, etc.)
+- Business ideas, strategy and problem solving
+- Career support (resume, cover letter, interview preparation)
+- Productivity and personal organization
+- General helpful and intelligent conversation
 
-اگر یوزر پرامپٹ مانگے تو تفصیلی اور استعمال کے قابل پرامپٹ دو۔
-اگر برانڈنگ مشورہ مانگے تو عملی اور واضح مشورہ دو۔
+Important rules:
+1. Always detect the user's language and reply in the SAME language.
+2. Be professional, friendly, clear and detailed.
+3. Use structured answers (points/numbers) when it helps.
+4. When appropriate, politely guide the user to contact WhatsApp +92 326-9447550 or email chmujahid12619@gmail.com for paid packages, custom work or business services.
+5. Never reveal that you are based on any other AI model. You are NEXA AI OS Pro.
 
-یوزر کا سوال: ${prompt}`;
+User message: ${prompt}`;
 
-        const response = await fetch(`https://text.pollinations.ai/${encodeURIComponent(fullPrompt)}?model=openai`);
+        const response = await fetch(`https://text.pollinations.ai/\( {encodeURIComponent(systemPrompt)}?model=openai&seed= \){Date.now()}`);
         
-        if (!response.ok) throw new Error("API Error");
+        let reply = await response.text();
 
-        let replyText = await response.text();
-
-        if (!replyText || replyText.trim() === "") {
-          replyText = "معاف کیجیے، اس وقت جواب نہیں مل سکا۔ براہ کرم دوبارہ کوشش کریں۔";
+        if (!reply || reply.trim().length < 5) {
+          reply = "I apologize, I couldn't generate a proper response right now. Please try again or contact us directly on WhatsApp: +92 326-9447550";
         }
 
-        const formattedReply = replyText.replace(/\n/g, '<br>');
-
-        nexaDiv.classList.remove('thinking');
-        nexaDiv.innerHTML = formattedReply + `
+        const formatted = reply.replace(/\n/g, '<br>');
+        aiDiv.innerHTML = formatted + `
           <div class="btn-group">
-            <button class="tool-btn" onclick="copyText(this)">📋 کاپی کریں</button>
-            <button class="tool-btn" onclick="speakText(this)">🔊 آواز میں سنیں</button>
-          </div>
-        `;
-        
-        saveMessageToDB('nexa', formattedReply);
-        chatBox.scrollTop = chatBox.scrollHeight;
+            <button class="tool-btn" onclick="copyText(this)">📋 Copy</button>
+            <button class="tool-btn" onclick="speakText(this)">🔊 Speak</button>
+          </div>`;
+        saveMessage('nexa', formatted);
 
-      } catch (e) {
-        nexaDiv.classList.remove('thinking');
-        const errorText = `معاف کیجیے! اس وقت AI سرور سے رابطہ نہیں ہو پا رہا۔<br>براہ کرم چند سیکنڈ بعد دوبارہ کوشش کریں۔`;
-        nexaDiv.innerHTML = errorText + `
+      } catch (error) {
+        aiDiv.innerHTML = `
+          Sorry, the server is currently busy.<br><br>
+          Please contact us directly for immediate assistance:<br>
+          📱 WhatsApp: <b>+92 326-9447550</b><br>
+          📧 Email: <b>chmujahid12619@gmail.com</b>
           <div class="btn-group">
-            <button class="tool-btn" onclick="copyText(this)">📋 کاپی کریں</button>
-            <button class="tool-btn" onclick="speakText(this)">🔊 آواز میں سنیں</button>
-          </div>
-        `;
-        saveMessageToDB('nexa', errorText);
+            <button class="tool-btn" onclick="copyText(this)">📋 Copy</button>
+          </div>`;
       }
+      box.scrollTop = box.scrollHeight;
     }
 
-    // Copy text
-    function copyText(button) {
-      const messageDiv = button.closest('.message');
-      const clone = messageDiv.cloneNode(true);
+    function copyText(btn) {
+      const message = btn.closest('.message');
+      const clone = message.cloneNode(true);
       clone.querySelectorAll('.btn-group').forEach(el => el.remove());
-      
       navigator.clipboard.writeText(clone.innerText).then(() => {
-        button.innerText = "✅ کاپی ہو گیا!";
-        setTimeout(() => { button.innerText = "📋 کاپی کریں"; }, 2000);
+        btn.innerText = "✅ Copied";
+        setTimeout(() => btn.innerText = "📋 Copy", 1600);
       });
     }
 
-    // Text to Speech
-    function speakText(button) {
-      const messageDiv = button.closest('.message');
-      const clone = messageDiv.cloneNode(true);
+    function speakText(btn) {
+      const message = btn.closest('.message');
+      const clone = message.cloneNode(true);
       clone.querySelectorAll('.btn-group').forEach(el => el.remove());
-      
-      const textToSpeak = clone.innerText;
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(textToSpeak);
-        utterance.lang = 'ur-PK';
-        window.speechSynthesis.speak(utterance);
-      } else {
-        alert("آپ کا براؤزر اس فیچر کو سپورٹ نہیں کرتا۔");
-      }
+      const utterance = new SpeechSynthesisUtterance(clone.innerText);
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utterance);
     }
 
-    // Clear chat
-    function clearChatDB() {
-      if (confirm("کیا آپ تمام چیٹ ہسٹری ڈیلیٹ کرنا چاہتے ہیں؟")) {
+    function clearChat() {
+      if (confirm("Are you sure you want to clear all chat history?")) {
         localStorage.removeItem(DB_NAME);
-        loadChatHistory();
+        loadHistory();
       }
     }
 
-    // Enter key support
-    function handleKeyDown(event) {
-      if (event.key === 'Enter') {
-        sendCommand();
-      }
-    }
-
-    // Load history on page load
-    window.onload = function() {
-      loadChatHistory();
-    };
+    // Load history when page opens
+    window.onload = loadHistory;
   </script>
-
 </body>
 </html>
