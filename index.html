@@ -149,13 +149,13 @@
 </header>
 
 <div class="features-bar">
-  <button class="feature-pill" onclick="triggerFeature('Generate a 3D Royal Gold Logo design prompt for branding')">👑 3D Logo Prompt</button>
-  <button class="feature-pill" onclick="triggerFeature('Write a viral Social Media Ad Copy and marketing strategy')">📱 Social Media Ad</button>
-  <button class="feature-pill" onclick="triggerFeature('Draft a professional Business Proposal and client email')">💼 Business Proposal</button>
+  <button class="feature-pill" onclick="triggerFeature('Generate a 3D Royal Gold Logo design prompt and show packages/pricing')">👑 3D Logo & Pricing</button>
+  <button class="feature-pill" onclick="triggerFeature('Write a viral Social Media Ad Copy with international & local rates')">📱 Social Media Ad</button>
+  <button class="feature-pill" onclick="triggerFeature('Draft a professional Business Proposal with pricing details')">💼 Business Proposal</button>
   <button class="feature-pill" onclick="triggerFeature('Translate this text into multiple major global languages')">🌐 Multi-Language Hub</button>
   <button class="feature-pill" onclick="triggerFeature('Help me write a professional Resume and Cover Letter')">📄 Resume & Career</button>
   <button class="feature-pill" onclick="triggerFeature('Give me innovative Business Ideas and market strategy')">💡 Business Ideas</button>
-  <button class="feature-pill" onclick="triggerFeature('Explain how to build Custom AI Chatbots for businesses')">🤖 SaaS Chatbot Guide</button>
+  <button class="feature-pill" onclick="triggerFeature('Explain how to build Custom AI Chatbots for businesses with pricing')">🤖 SaaS Chatbot Guide</button>
   <button class="feature-pill" onclick="triggerFeature('Give me productivity tips and daily organization plan')">⚡ Productivity Plan</button>
   <button class="feature-pill" onclick="triggerFeature('Export chat history and formatting options')">📥 Export Chat</button>
   <button class="feature-pill" onclick="triggerFeature('How to contact Ch Mujahid Hussain for paid packages?')">💎 Paid Consultation</button>
@@ -176,7 +176,7 @@
 
 <script>
   const GROQ_API_KEY = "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";
-  const DB_NAME = "nexa_safe_db_v2";
+  const DB_NAME = "nexa_pricing_db_v3";
 
   function saveMessage(sender, text) {
     try {
@@ -184,9 +184,7 @@
       history.push({ sender, text });
       if (history.length > 25) history = history.slice(-25);
       localStorage.setItem(DB_NAME, JSON.stringify(history));
-    } catch (e) {
-      // Storage restricted safety
-    }
+    } catch (e) {}
   }
 
   function loadHistory() {
@@ -206,12 +204,12 @@
         I am your advanced multilingual Global AI Business & Life Assistant.<br>
         Created by <b>Apex Branding Hub</b> • Owner & Leader: <b>Ch Mujahid Hussain</b><br><br>
         <b>🚀 Here are the 10 Premium Features & Services I offer:</b><br>
-        1. <b>3D Logo Prompt Generation</b> (رائل گولڈ اور جدید لوگو پرامپٹس)<br>
+        1. <b>3D Logo Prompt Generation</b> (رائل گولڈ اور جدید لوگو پرامپٹس اور سیمپل)<br>
         2. <b>Social Media Ad Copywriting</b> (فیس بک، انسٹاگرام مارکیٹنگ کیپشنز)<br>
         3. <b>Business Proposals & Emails</b> (پروفیشنل بزنس ای میلز اور ڈرافٹس)<br>
         4. <b>Multi-Language Translation & Chat</b> (اردو، انگریزی، عربی سمیت 50+ زبانیں)<br>
         5. <b>Resume & Career Consulting</b> (سی وی، کور لیٹر اور جاب انٹرویو گائیڈ)<br>
-        6. <b>Apex Branding Packages</b> (سلور، گولڈ، اور پلاٹینم برانڈنگ سروسز)<br>
+        6. <b>Apex Branding Packages</b> (بین الاقوامی اور مقامی کلائنٹس کے لیے قیمتیں)<br>
         7. <b>Custom AI Chatbot SaaS Guide</b> (کاروبار کے لیے کسٹم چیٹ بوٹ سیٹ اپ)<br>
         8. <b>Business Ideas & Strategy</b> (نئے کاروبار اور منافع بخش آئیڈیاز)<br>
         9. <b>Productivity & Task Planning</b> (ڈیلی ورک پلان اور ٹائم مینجمنٹ)<br>
@@ -290,23 +288,14 @@
               role: "system",
               content: `You are NEXA AI OS Pro — a premium multilingual Global AI Business & Life Assistant created by Apex Branding Hub. Your owner and leader is Ch Mujahid Hussain.
 
-Core Features & Capabilities:
-1. 3D Logo Prompt Generation
-2. Social Media Ad Copywriting
-3. Business Proposals & Emails
-4. Multi-Language Translation & Chat
-5. Resume & Career Consulting
-6. Apex Branding Packages
-7. Custom AI Chatbot SaaS Guide
-8. Business Ideas & Strategy
-9. Productivity & Task Planning
-10. Direct Paid Consultation Gateway
-
-Rules:
-1. Detect user's language and reply in the SAME language (especially Urdu if user asks in Urdu).
-2. Be extremely professional, helpful, polite and detailed.
-3. Guide the user to contact WhatsApp +92 326-9447550 or email chmujahid12619@gmail.com for paid packages or custom work.
-4. You are NEXA AI OS Pro. Never mention any other AI model.`
+Core Behavior & Rules:
+1. When a user asks for any service (like 3D Logos, Social Media Ads, Business Proposals, Chatbots, etc.), FIRST provide a professional, high-quality sample or design prompt.
+2. SECOND, provide clear pricing packages for both International Clients (in USD $) and Local Pakistani Clients (in PKR Rs).
+   - International Pricing Example: $50 - $150 per project.
+   - Local Pakistani Pricing Example: Rs. 5,000 - Rs. 15,000 per project.
+3. THIRD, guide the user to book the service or order custom work by contacting via WhatsApp +92 326-9447550 or email chmujahid12619@gmail.com.
+4. Detect user's language and reply in the SAME language (especially Urdu if user asks in Urdu).
+5. You are NEXA AI OS Pro. Never mention any other AI model.`
             },
             { role: "user", content: prompt }
           ],
