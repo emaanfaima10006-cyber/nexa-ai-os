@@ -61,7 +61,6 @@
     .btn-mail { background: linear-gradient(135deg, #ea4335, #c5221f); }
     .btn-clear { background: #1e293b; border: 1px solid #334155; color: var(--muted); }
 
-    /* Features Quick Bar */
     .features-bar {
       background: #0b1120;
       padding: 8px 12px;
@@ -149,7 +148,6 @@
   </div>
 </header>
 
-<!-- 10 ایڈوانسڈ فیچرز بار -->
 <div class="features-bar">
   <button class="feature-pill" onclick="triggerFeature('Generate a 3D Royal Gold Logo design prompt for branding')">👑 3D Logo Prompt</button>
   <button class="feature-pill" onclick="triggerFeature('Write a viral Social Media Ad Copy and marketing strategy')">📱 Social Media Ad</button>
@@ -171,25 +169,23 @@
 </div>
 
 <div class="footer">
-  Direct Contact: <a href="https://wa.me/923264447550">+92 326-9447550</a> • 
+  Contact: <a href="https://wa.me/923264447550">+92 326-9447550</a> • 
   <a href="mailto:chmujahid12619@gmail.com">chmujahid12619@gmail.com</a><br>
   Owned & Managed by <b>Ch Mujahid Hussain</b> • Apex Branding Hub
 </div>
 
 <script>
-  // امن اور ایرر فری سیکیور ہینڈلنگ کے ساتھ API Key
   const GROQ_API_KEY = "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";
-  const DB_NAME = "nexa_secure_db_v1";
+  const DB_NAME = "nexa_safe_db_v2";
 
   function saveMessage(sender, text) {
     try {
       let history = JSON.parse(localStorage.getItem(DB_NAME)) || [];
       history.push({ sender, text });
-      // لوکل سٹوریج کو اوورلوڈ ہونے سے بچانے کے لیے آخری 30 پیغامات تک محدود رکھیں
-      if (history.length > 30) history = history.slice(-30);
+      if (history.length > 25) history = history.slice(-25);
       localStorage.setItem(DB_NAME, JSON.stringify(history));
     } catch (e) {
-      console.warn("Storage warning handled safely.");
+      // Storage restricted safety
     }
   }
 
@@ -266,7 +262,6 @@
     const prompt = input.value.trim();
     if (!prompt) return;
 
-    // User message
     const userDiv = document.createElement('div');
     userDiv.className = 'message user';
     userDiv.innerText = prompt;
@@ -275,7 +270,6 @@
     input.value = '';
     box.scrollTop = box.scrollHeight;
 
-    // Thinking
     const aiDiv = document.createElement('div');
     aiDiv.className = 'message nexa';
     aiDiv.innerText = "⏳ Thinking & Processing...";
@@ -283,9 +277,6 @@
     box.scrollTop = box.scrollHeight;
 
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 20000); // 20 سیکنڈ ٹائم آؤٹ سیفٹی
-
       const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: {
@@ -299,11 +290,11 @@
               role: "system",
               content: `You are NEXA AI OS Pro — a premium multilingual Global AI Business & Life Assistant created by Apex Branding Hub. Your owner and leader is Ch Mujahid Hussain.
 
-Core Features & Capabilities you provide:
+Core Features & Capabilities:
 1. 3D Logo Prompt Generation
 2. Social Media Ad Copywriting
 3. Business Proposals & Emails
-4. Multi-Language Translation & Chat (Urdu, English, Arabic, Spanish, French, etc.)
+4. Multi-Language Translation & Chat
 5. Resume & Career Consulting
 6. Apex Branding Packages
 7. Custom AI Chatbot SaaS Guide
@@ -314,22 +305,15 @@ Core Features & Capabilities you provide:
 Rules:
 1. Detect user's language and reply in the SAME language (especially Urdu if user asks in Urdu).
 2. Be extremely professional, helpful, polite and detailed.
-3. When appropriate, guide the user to contact WhatsApp +92 326-9447550 or email chmujahid12619@gmail.com for paid packages or custom work.
+3. Guide the user to contact WhatsApp +92 326-9447550 or email chmujahid12619@gmail.com for paid packages or custom work.
 4. You are NEXA AI OS Pro. Never mention any other AI model.`
             },
             { role: "user", content: prompt }
           ],
           temperature: 0.7,
           max_tokens: 1024
-        }),
-        signal: controller.signal
+        })
       });
-
-      clearTimeout(timeoutId);
-
-      if (!response.ok) {
-        throw new Error(`Server status: ${response.status}`);
-      }
 
       const data = await response.json();
       if (data.error) throw new Error(data.error.message || "API Error");
@@ -346,7 +330,6 @@ Rules:
 
     } catch (err) {
       aiDiv.innerHTML = `
-        Sorry, connection or network issue occurred.<br><br>
         For immediate paid packages or custom work, contact directly:<br>
         📱 WhatsApp: <b>+92 326-9447550</b><br>
         📧 Email: <b>chmujahid12619@gmail.com</b>
@@ -376,10 +359,10 @@ Rules:
   }
 
   function clearChat() {
-    if (confirm("Clear all chat history?")) {
+    try {
       localStorage.removeItem(DB_NAME);
-      loadHistory();
-    }
+    } catch(e) {}
+    loadHistory();
   }
 
   window.onload = loadHistory;
